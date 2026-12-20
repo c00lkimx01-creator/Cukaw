@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-theme="light" data-accent="red" data-font-size="medium" data-density="comfortable">
+<html lang="ja" data-theme="dark" data-accent="red" data-font-size="medium" data-density="comfortable">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
@@ -1415,6 +1415,155 @@
     @media (max-width: 360px) { #header-brand { font-size: 15px !important; } .header-right { gap: 0; } #btn-my-tasks { display: none; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
   </style>
+
+  <style id="chatwork-visual-overrides">
+    :root { --header-height: 48px; --radius-sm: 3px; --radius-md: 4px; --radius-lg: 6px; --base-font-size: 13px; }
+    html[data-theme="dark"] {
+      --bg-app: #14212f; --bg-header: #14212f; --bg-sidebar: #0b1723;
+      --bg-main: #14212f; --bg-panel: #0b1723; --bg-surface: #172a3e;
+      --bg-hover: #1b3047; --bg-msg-hover: #172a3e; --bg-active: #0c2a55;
+      --bg-input: #192e45; --bg-code: #0c1825; --bg-info: #192c40;
+      --bg-quote: #192c40; --border-color: #26394d; --border-strong: #3a5571;
+      --text-primary: #d8e0eb; --text-secondary: #bacbde; --text-muted: #8b9caf;
+      --text-link: #76aaff; --cw-blue: #76aaff; --cw-blue-hover: #98beff;
+      --bg-to-msg: #172c3b; --cw-green: #68b68d; --cw-green-soft: #17372e;
+    }
+    .plan-notice { height: 29px; flex-shrink: 0; display: flex; align-items: center; gap: 24px; padding: 0 20px; font-size: 12px; background: var(--bg-surface); color: var(--accent); border-bottom: 1px solid var(--border-color); }
+    .plan-notice a { color: var(--text-secondary); font-weight: 700; font-size: 11px; white-space: nowrap; }
+    .global-header { height: 48px; padding: 0 20px; gap: 20px; }
+    .header-left { width: 260px; min-width: 260px; gap: 10px; }
+    #header-brand { font-size: 23px !important; letter-spacing: -.6px; }
+    #header-brand svg { width: 31px; height: 31px; }
+    .header-search { max-width: 420px; margin-right: auto; }
+    .header-search input { height: 32px; border-radius: 3px; background: var(--bg-input); font-size: 13px; }
+    .header-right { gap: 15px; }
+    .header-right .btn-icon { color: var(--text-secondary); }
+    .badge-demo { font-size: 9px; padding: 2px 5px; background: transparent; }
+    .app-rail { width: 100%; height: 49px; display: flex; flex-direction: row; padding: 0; gap: 0; border: 0; border-bottom: 1px solid var(--border-strong); background: var(--bg-main); }
+    .rail-button { width: auto; flex: 1; height: 48px; min-height: 48px; border-radius: 0; font-size: 10px; gap: 4px; border-right: 1px solid var(--border-strong); color: var(--text-secondary); }
+    .rail-button svg { width: 17px; height: 17px; }
+    .rail-button.active { background: var(--bg-active); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--border-strong); }
+    .rail-divider, .rail-bottom, .app-rail [data-forward="btn-mychat"] { display: none; }
+    .sidebar { min-width: 220px; }
+    .sidebar-top { padding: 12px 13px 9px; border-bottom: 0; }
+    .sidebar-heading { font-size: 13px; font-weight: 500; }
+    .sidebar-filter-input { height: 29px; background: transparent; font-size: 12px; }
+    .filter-tabs { flex-wrap: wrap; margin-top: 6px; gap: 0; }
+    .filter-tab { font-size: 10px; padding: 5px 7px; }
+    .room-section-label { padding: 12px 16px 5px; font-size: 10px; }
+    .room-item { min-height: 46px; padding: 8px 10px; margin: 0 4px; border-radius: 2px; gap: 11px; border: 1px solid transparent; }
+    .room-item.active { border: 1px solid var(--border-strong); background: var(--bg-active); }
+    .room-item-name { font-size: 13px; font-weight: 400; }
+    .room-item-meta { display: none; }
+    .room-item .avatar { width: 29px !important; height: 29px !important; border-radius: 50% !important; font-size: 11px !important; }
+    .room-pin-btn.pinned { color: var(--text-secondary); }
+    .room-item-badges { flex-direction: row; align-items: center; }
+    .sidebar-footer { padding: 12px 15px; font-size: 10px; }
+    .resizer-v { width: 1px; background: var(--border-color); }
+    .room-header { height: 49px; padding: 0 24px; background: var(--bg-surface); border-bottom: 1px solid var(--border-color); }
+    .room-title { font-size: 15px; font-weight: 700; }
+    .room-header-subtitle, #room-header-role { display: none !important; }
+    .room-header-left { gap: 12px; }
+    .room-header-actions { gap: 7px; }
+    .room-header-actions .btn-icon { color: var(--text-secondary); }
+    .avatar { border-radius: 50%; }
+    #room-header-icon .avatar { border-radius: 50% !important; }
+    #room-header-avatars { margin-left: auto; }
+    .sync-status-bar { font-size: 10px; background: var(--bg-main); border-bottom: 0; padding: 5px 24px; }
+    .timeline { padding: 0 0 15px; }
+    .date-divider { font-size: 10px; padding: 14px 24px 8px; gap: 12px; }
+    .msg-row { padding: 16px 24px; gap: 12px; border-bottom: 1px solid var(--border-color); }
+    .msg-row > .avatar { width: 31px; height: 31px; font-size: 11px; }
+    .msg-sender { font-size: 13px; color: var(--text-secondary); }
+    .msg-meta { margin-bottom: 4px; }
+    .msg-time { font-size: 10px; }
+    .msg-body { font-size: 13px; line-height: 1.8; overflow-wrap: anywhere; }
+    .msg-actions { background: var(--bg-surface); border-radius: 2px; }
+    .msg-action-btn { color: var(--text-secondary); }
+    .cw-info, .cw-quote, .cw-download-card { border-radius: 3px; }
+    .cw-info { border-color: var(--border-strong); }
+    .cw-info-title { background: var(--bg-surface); }
+    .cw-code-wrap { border-color: var(--border-color); border-radius: 3px; }
+    .unread-divider { font-size: 11px; }
+    .composer { margin: 0 24px; height: 150px; border: 0; border-top: 1px solid var(--border-color); border-radius: 0; background: var(--bg-main); }
+    .composer-toolbar { padding: 8px 0; border-radius: 0; background: transparent; }
+    .composer-tools { gap: 5px; }
+    .tool-btn { min-width: 29px; height: 30px; }
+    .composer-textarea { margin: 0; width: 100%; min-height: 56px; border: 1px solid var(--border-strong); border-radius: 2px; background: var(--bg-input); padding: 9px 10px; font-size: 13px; }
+    .composer-footer { padding: 7px 0; }
+    .composer-footer .btn-primary { background: var(--bg-active); color: var(--text-primary); border: 1px solid var(--border-strong); border-radius: 2px; }
+    .workspace-footnote { min-height: 25px; padding: 4px 24px 7px; }
+    .right-panel { background: var(--bg-panel); }
+    .panel-tabs { height: 49px; padding: 0 7px; background: var(--bg-surface); }
+    .panel-tab { padding: 5px 3px; gap: 3px; font-size: 10px; }
+    .panel-tab svg { width: 14px; height: 14px; }
+    .panel-tab.active { color: var(--text-primary); border-bottom-color: var(--text-link); }
+    .panel-body { padding: 15px 13px; }
+    .panel-toolbar { margin-bottom: 12px; }
+    .panel-card { background: transparent; padding: 12px 0; margin-bottom: 8px; border: 0; border-bottom: 1px solid var(--border-color); border-radius: 0; box-shadow: none; }
+    .panel-card.text-sm { font-size: 12px; }
+    .btn-secondary { background: var(--bg-surface); border-color: var(--border-strong); }
+    .modal { background: var(--bg-main); }
+    .room-image img { width:100%; height:100%; object-fit:cover; }
+    .attachment-preview { display:block; max-width:100%; width:320px; min-height:100px; border:1px solid var(--border-strong); border-radius:4px; background:var(--bg-surface); overflow:hidden; padding:0; text-align:center; margin:8px 0; }
+    .attachment-preview img { display:block; width:100%; height:200px; object-fit:contain; }
+    .image-preview-stage { overflow:auto; max-height:60dvh; background:var(--bg-code); border-radius:4px; margin-bottom:8px; }
+    .full-preview-image { display:block; width:100%; height:auto; max-height:60dvh; object-fit:contain; }
+    .original-size .full-preview-image { width:auto; max-width:none; max-height:none; }
+    .cw-download-card { max-width:100%; white-space:normal; text-align:left; overflow-wrap:anywhere; }
+    .attachment-preview:focus-visible { outline:2px solid var(--cw-blue); outline-offset:3px; }
+    @media (max-width: 1100px) and (min-width: 721px) { .header-left { min-width: 210px; width: 210px; } .header-right { gap: 7px; } .global-header { padding: 0 14px; gap: 12px; } }
+    @media (max-width: 960px) { .right-panel, .drawer-backdrop { top: calc(29px + var(--header-height) + env(safe-area-inset-top)); } .right-panel { height: auto; } }
+    @media (max-width: 720px) {
+      :root { --header-height: 54px; }
+      .plan-notice { height: 25px; padding: 0 10px; font-size: 10px; gap: 8px; }
+      .plan-notice span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .plan-notice a { font-size: 10px; }
+      .global-header { height: 54px; padding: 0 8px; gap: 5px; }
+      .header-left { min-width: 0; width: auto; gap: 5px; }
+      #header-brand { font-size: 18px !important; }
+      #header-brand svg { width: 26px; height: 26px; }
+      .header-right { gap: 3px; }
+      .header-right .btn-icon, .mobile-menu-btn { width: 40px; height: 44px; }
+      .sidebar { top: calc(79px + env(safe-area-inset-top)); height: auto; width: min(330px, 88vw) !important; }
+      .right-panel, .drawer-backdrop { top: calc(79px + env(safe-area-inset-top)); }
+      .sidebar .app-rail { display: flex; }
+      .sidebar-top { padding: 12px; }
+      .room-item { min-height: 56px; padding: 10px; }
+      .room-item-name { font-size: 14px; }
+      .sidebar-top .btn-icon { min-width: 36px; min-height: 40px; }
+      .room-header { height: 56px; padding: 0 12px; }
+      .room-header-left { min-width: 0; flex: 1; gap: 9px; }
+      .room-header-left > div:nth-child(2) { min-width: 0; }
+      .room-title { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .room-header-actions { gap: 0; }
+      .room-header-actions .btn-icon { min-width: 36px; height: 44px; }
+      #btn-room-menu { display: none; }
+      .msg-row { display: grid; grid-template-columns: 31px minmax(0, 1fr); padding: 13px 12px; gap: 9px; }
+      .msg-content { min-width: 0; }
+      .msg-row > .msg-actions { grid-column: 2; width: 100%; }
+      .msg-body { font-size: 13px; }
+      .msg-meta { flex-wrap: wrap; gap: 3px; }
+      .msg-time { font-size: 9px; }
+      .date-divider { padding: 10px 12px; }
+      .sync-status-bar { padding: 4px 12px; }
+      .composer { margin: 0 10px; height: 152px !important; min-height: 140px; max-height: 38dvh; }
+      .composer-toolbar { padding: 4px 0; }
+      .tool-btn { min-width: 35px; height: 36px; }
+      .composer-textarea { font-size: 16px; padding: 8px; min-height: 48px; }
+      .composer-footer { padding: 4px 0; }
+      .composer-footer .btn { min-height: 36px; }
+      .composer-hint { display: none; }
+      .workspace-footnote { padding: 4px 10px calc(6px + env(safe-area-inset-bottom)); font-size: 8px; gap: 3px; }
+      .workspace-footnote a { white-space: nowrap; }
+      .panel-tabs { height: 58px; }
+      .panel-tab { min-height: 48px; }
+      .filter-tab { min-height: 36px; padding: 6px 8px; }
+      .drawer-close { min-width: 40px; min-height: 44px; }
+      .msg-actions { position: static; display: flex; opacity: 1; margin-top: 8px; width: max-content; max-width: 100%; overflow-x: auto; box-shadow: none; border: 0; background: transparent; }
+      .msg-action-btn { min-height: 36px; }
+    }
+  </style>
 </head>
 <body>
   <!-- ======================================================================
@@ -1503,6 +1652,7 @@
        メインアプリ (NK.chatwork)
        ====================================================================== -->
   <div id="app-shell" class="hidden">
+    <div class="plan-notice"><span>△ デモモードで表示中。メッセージは外部に送信されません。</span><a href="/NK.chatwork.html">接続設定 ▸</a></div>
     <header class="global-header">
       <div class="header-left">
         <button id="btn-mobile-sidebar" class="btn-icon mobile-menu-btn" title="チャット一覧"></button>
@@ -1515,7 +1665,7 @@
 
       <div class="header-search">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-        <input type="search" id="global-search-input" placeholder="NK.chatwork 内を検索 (Enter)" />
+        <input type="search" id="global-search-input" placeholder="チャット名、メッセージ内容を検索" />
       </div>
 
       <div class="header-right">
@@ -1538,6 +1688,9 @@
       <div id="drawer-backdrop" class="drawer-backdrop"></div>
 
 
+
+      <!-- 左サイドバー -->
+      <aside id="sidebar" class="sidebar">
       <nav class="app-rail" aria-label="メインナビゲーション">
         <button class="rail-button active" data-forward="btn-mobile-sidebar" aria-label="チャット"><span data-icon="chat"></span><span>チャット</span></button>
         <button class="rail-button" data-forward="btn-my-tasks" aria-label="タスク一覧"><span data-icon="task"></span><span>タスク</span></button>
@@ -1546,8 +1699,6 @@
         <button class="rail-button" data-forward="btn-mychat" aria-label="マイチャット"><span data-icon="home"></span><span>マイチャット</span></button>
         <button class="rail-button rail-bottom" data-forward="btn-settings" aria-label="設定を開く"><span data-icon="settings"></span><span>設定</span></button>
       </nav>
-      <!-- 左サイドバー -->
-      <aside id="sidebar" class="sidebar">
         <div class="sidebar-top">
           <div class="flex items-center justify-between" style="margin-bottom: 6px;">
             <span class="sidebar-heading" style="color: var(--text-primary);">チャット一覧</span>
@@ -1626,16 +1777,13 @@
               <button type="button" id="tool-hr" class="tool-btn" title="罫線 [hr]">[hr]</button>
               <button type="button" id="tool-qt" class="tool-btn" title="引用 [qt]">[qt]</button>
               <button type="button" id="tool-file" class="tool-btn" title="ファイル添付"></button>
-              <input type="file" id="file-upload-input" class="hidden" />
+              <input type="file" id="file-upload-input" class="hidden" multiple />
             </div>
           </div>
           <textarea id="composer-textarea" class="composer-textarea" placeholder="ここにメッセージ内容を入力"></textarea>
           <div class="composer-footer">
             <div class="flex items-center gap-3">
-              <label class="flex items-center gap-1 text-xs text-secondary" style="cursor: pointer;">
-                <input type="checkbox" id="composer-self-unread" />
-                <span>未読のまま送信</span>
-              </label>
+              <span class="text-xs text-muted">自分の投稿は未読に含めません</span>
               <span id="composer-hint" class="composer-hint"></span>
             </div>
             <button id="btn-send-msg" class="btn btn-primary btn-sm" style="padding: 6px 16px; font-weight: 700;">送信</button>
@@ -1665,6 +1813,7 @@
   <div id="modal-root"></div>
   <div id="toast-container"></div>
 
+  <script src="/nk-chatwork-utils.js"></script>
   <script>
     (() => {
       "use strict";
@@ -1672,6 +1821,14 @@
       /* ======================================================================
          1. 定数・アイコンSVG・絵文字マップ・Cloudflare Workerコード
          ====================================================================== */
+      const { isOwnMessage, unreadMessages, isImageFile, safeMediaUrl } = NKChatworkUtils;
+      const demoFileBlobs = new Map();
+      const demoFileUrls = new Map();
+      function clearDemoFiles() {
+        demoFileUrls.forEach(url => URL.revokeObjectURL(url));
+        demoFileUrls.clear(); demoFileBlobs.clear();
+      }
+      window.addEventListener("pagehide", event => { if (!event.persisted) clearDemoFiles(); });
       const APP_NAME = "NK.chatwork";
       const APP_VERSION = "2.2.0";
       /* connection helpers */
@@ -1787,7 +1944,7 @@ export default {
          2. 状態管理 & リクエスト世代管理（再読み込み保証の核）
          ====================================================================== */
       const DEFAULT_SETTINGS = {
-        theme: "light", // light | dark | system
+        theme: "dark", // light | dark | system
         accent: "red",
         fontSize: "medium",
         density: "comfortable",
@@ -1820,6 +1977,7 @@ export default {
 
           // SWR用キャッシュ（再取得は絶対にスキップしない）
           messagesByRoom: {},
+          unreadSnapshots: {},
           membersByRoom: {},
           tasksByRoom: {},
           filesByRoom: {},
@@ -1850,7 +2008,7 @@ export default {
         mode: null, // "api" | "demo"
         auth: normalizeAuth(),
         settings: { ...DEFAULT_SETTINGS, ...loadJSON(STORAGE_KEYS.SETTINGS, {}) },
-        layout: loadJSON(STORAGE_KEYS.LAYOUT, { sidebarWidth: 280, panelWidth: 315, composerHeight: 152, panelOpen: true }),
+        layout: loadJSON(STORAGE_KEYS.LAYOUT, { sidebarWidth: 300, panelWidth: 300, composerHeight: 152, panelOpen: true }),
         drafts: loadJSON(STORAGE_KEYS.DRAFTS, {}),
         localPins: loadJSON(STORAGE_KEYS.PINS, []),
         mutes: loadJSON(STORAGE_KEYS.MUTES, []),
@@ -1859,6 +2017,7 @@ export default {
       };
 
       function resetRuntimeState() {
+        clearDemoFiles();
         if (state.autoRefreshTimer) {
           clearInterval(state.autoRefreshTimer);
           state.autoRefreshTimer = null;
@@ -1934,6 +2093,8 @@ export default {
       }
       function renderRoomIconHtml(room, size = 34) {
         if (!state.settings.showRoomIcons) return "";
+        const imageUrl = safeMediaUrl(room.icon_path);
+        if (imageUrl) return `<span class="avatar room-image" style="width:${size}px;height:${size}px" title="${escapeHtml(room.name)}"><img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(room.name)}" width="${size}" height="${size}" /></span>`;
         if (room.type === "my") {
           return `<span class="avatar" style="width:${size}px;height:${size}px;border-radius:8px;background:#1686b0;" title="マイチャット">${SVG.home}</span>`;
         }
@@ -2089,6 +2250,7 @@ export default {
           { request_id: 9001, account_id: 1006, message: "NK.chatwork の件でコンタクト申請いたします！", name: "伊藤 誠", chatwork_id: "ito_makoto", organization_name: "株式会社NKパートナー", department: "開発支援部", avatar_image_url: "" }
         ];
 
+        rooms.forEach(room => { room.unread_message_ids = unreadMessages(messages[room.room_id] || [], room.unread_num, me.account_id).map(m => String(m.message_id)); room.unread_num = room.unread_message_ids.length; });
         demoDB = { me, contacts: [u2, u3, u4], rooms, members, messages, tasks, files, links, incomingRequests };
       }
 
@@ -2211,7 +2373,7 @@ export default {
             if (room) {
               room.message_num++;
               room.last_update_time = now;
-              if (String(params.self_unread) === "1") room.unread_num++;
+              // My own posts never increment the unread count.
             }
             return { message_id: mid };
           }
@@ -2222,8 +2384,15 @@ export default {
           const rid = Number(readMatch[1]);
           const room = demoDB.rooms.find(r => r.room_id === rid);
           if (room) {
-            if (readMatch[2] === "read") { room.unread_num = 0; room.mention_num = 0; }
-            else room.unread_num = Math.max(1, room.unread_num + 1);
+            if (readMatch[2] === "read") { room.unread_num = 0; room.mention_num = 0; room.unread_message_ids = []; }
+            else {
+              const list = demoDB.messages[rid] || [];
+              const index = list.findIndex(m => String(m.message_id) === String(params.message_id));
+              if (index >= 0 && !isOwnMessage(list[index], demoDB.me.account_id)) {
+                room.unread_message_ids = list.slice(index).filter(m => !isOwnMessage(m, demoDB.me.account_id)).map(m => String(m.message_id));
+                room.unread_num = room.unread_message_ids.length;
+              }
+            }
             return { unread_num: room.unread_num, mention_num: room.mention_num };
           }
         }
@@ -2280,7 +2449,11 @@ export default {
             const fname = fileObj?.name || "sample.txt";
             const fsize = fileObj?.size || 1024;
             demoDB.files[rid] = demoDB.files[rid] || [];
-            demoDB.files[rid].unshift({ file_id: fid, account: demoDB.me, message_id: "", filename: fname, filesize: fsize, upload_time: now });
+            demoDB.files[rid].unshift({ file_id: fid, account: demoDB.me, message_id: "", filename: fname, filesize: fsize, mime_type: fileObj?.type || "", upload_time: now });
+            if (fileObj instanceof Blob) {
+              demoFileBlobs.set(String(fid), fileObj);
+              demoFileUrls.set(String(fid), URL.createObjectURL(fileObj));
+            }
             demoDB.messages[rid] = demoDB.messages[rid] || [];
             const msgText = (params instanceof FormData ? params.get("message") : "") || "";
             demoDB.messages[rid].push({
@@ -2288,6 +2461,8 @@ export default {
               body: `${msgText ? msgText + "\n" : ""}[download:${fid}]${fname} (${formatBytes(fsize)})[/download]`,
               send_time: now, update_time: 0
             });
+            const room = demoDB.rooms.find(r => r.room_id === rid);
+            if (room) { room.message_num++; room.file_num++; room.last_update_time = now; }
             return { file_id: fid };
           }
         }
@@ -2298,7 +2473,7 @@ export default {
           const fid = Number(fileItemMatch[2]);
           const f = (demoDB.files[rid] || []).find(x => x.file_id === fid);
           if (!f) throw { status: 404, message: "ファイルが見つかりません" };
-          return { ...f, download_url: `https://example.com/nk-download/${encodeURIComponent(f.filename)}?ts=${Date.now()}` };
+          return { ...f, download_url: demoFileUrls.get(String(fid)) || "" };
         }
 
         const linkMatch = cleanPath.match(/^\/rooms\/(\d+)\/link$/);
@@ -2415,8 +2590,8 @@ export default {
         s = s.replace(/\[rp\s+aid=(\d+)\s+to=(\d+)-(\d+)\]/gi, (_, aid, rid, mid) => `<span class="cw-rp-badge" data-jump-msg="${mid}" title="元メッセージへ移動">↩ RE</span>`);
         s = s.replace(/\[To:(\d+)\]/gi, `<span class="cw-to-badge">TO</span>`);
         s = s.replace(/\[toall\]/gi, `<span class="cw-to-badge cw-to-all">TO ALL</span>`);
-        s = s.replace(/\[download:(\d+)\]([\s\S]*?)\[\/download\]/gi, (_, fid, name) => `<span class="cw-download-card" data-download-file="${fid}">${SVG.file}<span>${name}</span></span>`);
-        s = s.replace(/\[preview\s+[^\]]*\]/gi, `<span class="badge badge-gray">画像プレビュー</span>`);
+        s = s.replace(/\[download:(\d+)\]([\s\S]*?)\[\/download\]/gi, (_, fid, name) => `<button type="button" class="cw-download-card" data-download-file="${fid}">${SVG.file}<span>${name}</span></button>`);
+        s = s.replace(/\[preview\s+id=(\d+)[^\]]*\]/gi, (_, fid) => `<button type="button" class="attachment-preview" data-preview-file="${fid}" aria-label="画像を拡大"><span class="text-muted">画像を読み込み中…</span></button>`);
 
         const targetAttr = state.settings.externalNewTab ? ` target="_blank" rel="noopener noreferrer"` : "";
         s = s.replace(/(https?:\/\/[^\s<>"'\u0000]+)/gi, (url) => `<a href="${sanitizeUrl(url)}"${targetAttr}>${url}</a>`);
@@ -2585,6 +2760,7 @@ export default {
           state.lastUpdatedAt[`msg_${roomId}`] = Date.now();
           updateSyncStatus(`最終更新: ${formatTimeMs(state.lastUpdatedAt[`msg_${roomId}`])}`);
           renderTimeline();
+          renderRoomList();
 
           if (!isPolling && state.settings.autoMarkRead) {
             apiRequest("PUT", `/rooms/${roomId}/messages/read`).then(() => refreshRoomsAndStatus(false)).catch(() => {});
@@ -2647,7 +2823,9 @@ export default {
           state.errorsByKey[errKey] = null;
           state.lastUpdatedAt[errKey] = Date.now();
           renderRoomHeader();
+          renderRoomList();
           renderRightPanel();
+          hydrateAttachmentPreviews(document.getElementById("timeline"), roomId);
           if (showToastMsg) showToast("最新データを読み込みました", "success");
         } catch (err) {
           if (gen !== state.reqSeq.panelTab || roomId !== state.activeRoomId) return;
@@ -2675,6 +2853,22 @@ export default {
         bReq.classList.toggle("hidden", reqNum === 0);
       }
 
+      function roomUnreadMessages(room, messages) {
+        if (Array.isArray(room.unread_message_ids)) return messages.filter(m => room.unread_message_ids.includes(String(m.message_id)) && !isOwnMessage(m, state.me?.account_id));
+        const snapshot = state.unreadSnapshots[room.room_id];
+        if (snapshot && snapshot.count === room.unread_num) return messages.filter(m => snapshot.ids.includes(String(m.message_id)) && !isOwnMessage(m, state.me?.account_id));
+        return unreadMessages(messages, room.unread_num, state.me?.account_id);
+      }
+      function preserveUnreadBeforeOwnPost(rid) {
+        const room = state.rooms.find(r => r.room_id === rid);
+        if (room) state.unreadSnapshots[rid] = { count: room.unread_num, ids: roomUnreadMessages(room, state.messagesByRoom[rid] || []).map(m => String(m.message_id)) };
+      }
+      function displayedUnreadCount(room) {
+        const messages = state.messagesByRoom[room.room_id];
+        if (!messages) return Math.max(0, Number(room.unread_num) || 0);
+        return roomUnreadMessages(room, messages).length;
+      }
+
       function renderRoomList() {
         const container = document.getElementById("room-list");
         const q = state.roomSearchText.trim().toLowerCase();
@@ -2682,7 +2876,7 @@ export default {
           if (q && !r.name.toLowerCase().includes(q)) return false;
           const isPinned = r.sticky || state.localPins.includes(r.room_id);
           switch (state.activeFilter) {
-            case "unread": return r.unread_num > 0;
+            case "unread": return displayedUnreadCount(r) > 0;
             case "mention": return r.mention_num > 0;
             case "task": return r.mytask_num > 0;
             case "pinned": return isPinned;
@@ -2700,7 +2894,7 @@ export default {
           const isLocalPinned = state.localPins.includes(r.room_id);
           const isMuted = state.mutes.includes(r.room_id);
           return `
-            <div class="room-item ${isActive ? "active" : ""} ${r.unread_num > 0 ? "has-unread" : ""}" data-room-id="${r.room_id}">
+            <div class="room-item ${isActive ? "active" : ""} ${displayedUnreadCount(r) > 0 ? "has-unread" : ""}" data-room-id="${r.room_id}">
               ${renderRoomIconHtml(r, 34)}
               <div class="room-item-body">
                 <div class="room-item-name">${escapeHtml(r.name)}</div>
@@ -2712,7 +2906,7 @@ export default {
               <div class="room-item-badges">
                 <div class="room-badges-row">
                   ${r.mention_num > 0 ? `<span class="badge badge-green">TO ${r.mention_num}</span>` : ""}
-                  ${r.unread_num > 0 ? `<span class="badge">${r.unread_num}</span>` : ""}
+                  ${displayedUnreadCount(r) > 0 ? `<span class="badge unread-count">${displayedUnreadCount(r)}</span>` : ""}
                   ${r.mytask_num > 0 ? `<span class="badge badge-blue">T ${r.mytask_num}</span>` : ""}
                 </div>
                 <button type="button" class="room-pin-btn ${isLocalPinned || r.sticky ? "pinned" : ""}" data-pin-room="${r.room_id}" title="ローカルピン留め切替">${SVG.pin}</button>
@@ -2768,7 +2962,8 @@ export default {
         }
 
         const room = state.rooms.find(r => r.room_id === rid);
-        const unreadStartIdx = room?.unread_num > 0 ? Math.max(0, messages.length - room.unread_num) : -1;
+        const unread = room ? roomUnreadMessages(room, messages) : [];
+        const unreadStartIdx = unread.length ? messages.findIndex(m => m.message_id === unread[0].message_id) : -1;
         const myId = state.me?.account_id;
         let lastDate = "";
 
@@ -2777,8 +2972,8 @@ export default {
           if (dStr !== lastDate) { html += `<div class="date-divider">${escapeHtml(dStr)}</div>`; lastDate = dStr; }
           if (idx === unreadStartIdx) html += `<div class="unread-divider">ここから未読</div>`;
 
-          const isMine = m.account?.account_id === myId;
-          const isMentionMe = myId && (m.body.includes(`[To:${myId}]`) || m.body.includes("[toall]") || m.body.includes(`aid=${myId}`));
+          const isMine = isOwnMessage(m, myId);
+          const isMentionMe = !isMine && myId && (m.body.includes(`[To:${myId}]`) || m.body.includes("[toall]") || m.body.includes(`aid=${myId}`));
 
           html += `
             <div class="msg-row ${isMentionMe ? "mention-me" : ""}" id="msg-${m.message_id}" data-msg-id="${m.message_id}">
@@ -2795,7 +2990,7 @@ export default {
                 <button type="button" class="msg-action-btn" data-act="reply">返信</button>
                 <button type="button" class="msg-action-btn" data-act="quote">引用</button>
                 <button type="button" class="msg-action-btn" data-act="task">タスク</button>
-                <button type="button" class="msg-action-btn" data-act="unread">未読</button>
+                ${!isMine ? `<button type="button" class="msg-action-btn" data-act="unread">未読</button>` : ""}
                 <button type="button" class="msg-action-btn" data-act="copy">コピー</button>
                 ${isMine ? `<button type="button" class="msg-action-btn" data-act="edit">編集</button>` : ""}
                 ${isMine ? `<button type="button" class="msg-action-btn danger" data-act="delete">削除</button>` : ""}
@@ -2805,6 +3000,7 @@ export default {
         });
         tl.innerHTML = html;
         tl.querySelector("#retry-msg-btn")?.addEventListener("click", () => loadRoomMessages(rid, true, false));
+        hydrateAttachmentPreviews(tl, rid);
         tl.scrollTop = tl.scrollHeight;
       }
 
@@ -2935,6 +3131,7 @@ export default {
           body.querySelector("#panel-upload-file")?.addEventListener("click", () => document.getElementById("file-upload-input").click());
           body.querySelector("#panel-file-filter")?.addEventListener("change", (e) => { state.fileFilterAccountId = e.target.value; renderRightPanel(); });
           body.querySelectorAll("[data-download-file]").forEach(el => el.addEventListener("click", () => handleDownloadFile(el.dataset.downloadFile)));
+          hydrateAttachmentPreviews(body, rid);
         } else if (tab === "members") {
           const members = state.membersByRoom[rid] || [];
           const renderGroup = (label, arr) => !arr.length ? "" : `
@@ -3019,8 +3216,8 @@ export default {
             updateEditBanner();
             showToast("メッセージを更新しました", "success");
           } else {
-            const selfUnread = document.getElementById("composer-self-unread").checked ? 1 : 0;
-            await apiRequest("POST", `/rooms/${rid}/messages`, { body, self_unread: selfUnread });
+            preserveUnreadBeforeOwnPost(rid);
+            await apiRequest("POST", `/rooms/${rid}/messages`, { body, self_unread: 0 });
             delete state.drafts[rid];
             saveJSON(STORAGE_KEYS.DRAFTS, state.drafts);
           }
@@ -3041,9 +3238,23 @@ export default {
         btn.textContent = state.editingMessageId ? "更新" : "送信";
       }
 
+      let uploadingFiles = false;
+      async function uploadFiles(files) {
+        if (uploadingFiles) return showToast("添付が完了してから次のファイルを選択してください", "info");
+        uploadingFiles = true;
+        const rid = state.activeRoomId;
+        const input = document.getElementById("file-upload-input");
+        input.disabled = true;
+        try { for (const file of files) { if (rid !== state.activeRoomId) break; await handleUploadFile(file); } }
+        finally { uploadingFiles = false; input.disabled = false; input.value = ""; }
+      }
       async function handleUploadFile(file) {
         const rid = state.activeRoomId;
         if (!rid || !file) return;
+        const room = state.rooms.find(r => r.room_id === rid);
+        if (room?.role === "readonly") return showToast("閲覧のみのため添付できません", "error");
+        if (file.size > 5 * 1024 * 1024) return showToast("添付できるファイルは1件5MBまでです", "error");
+        preserveUnreadBeforeOwnPost(rid);
         const fd = new FormData();
         fd.append("file", file);
         const comment = document.getElementById("composer-textarea").value.trim();
@@ -3062,25 +3273,85 @@ export default {
         }
       }
 
-      // ダウンロードURLはキャッシュせず毎回新規発行
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+      }
+      async function deliverAttachment(blob, filename) {
+        const file = new File([blob], filename, { type: blob.type });
+        if (window.matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [file] })) {
+          try { await navigator.share({ files: [file], title: filename }); return; }
+          catch (error) { if (error.name === "AbortError") return; }
+        }
+        downloadBlob(blob, filename);
+      }
+      function setPreviewImage(button, info, url) {
+        button.classList.add("attachment-preview");
+        button.dataset.previewFile = info.file_id;
+        button.setAttribute("aria-label", `${info.filename} を拡大`);
+        const img = document.createElement("img");
+        img.alt = info.filename; img.width = 320; img.height = 200; img.loading = "lazy";
+        img.src = url;
+        img.addEventListener("error", () => { button.textContent = `${info.filename}（画像を表示できません。タップして再取得）`; });
+        button.replaceChildren(img);
+      }
+      async function hydrateAttachmentPreviews(container, rid) {
+        const buttons = Array.from(container.querySelectorAll("[data-download-file], [data-preview-file]"));
+        await Promise.all(buttons.map(async button => {
+          const fid = button.dataset.previewFile || button.dataset.downloadFile;
+          let info = (state.filesByRoom[rid] || []).find(f => String(f.file_id) === String(fid));
+          if (!button.dataset.previewFile && !isImageFile(info || { filename: button.textContent.replace(/ \(.*$/, "") })) return;
+          try {
+            info = await apiRequest("GET", `/rooms/${rid}/files/${fid}?create_download_url=1`);
+            if (!button.isConnected || rid !== state.activeRoomId) return;
+            const url = safeMediaUrl(info?.download_url);
+            if (info && url && isImageFile(info)) setPreviewImage(button, info, url);
+            else if (button.dataset.previewFile) button.textContent = "画像データがありません（ファイル詳細を開く）";
+          } catch { if (button.isConnected) button.textContent = "画像を取得できません（タップして再試行）"; }
+        }));
+      }
+      // Signed remote URLs are requested afresh; demo downloads use original bytes.
       async function handleDownloadFile(fileId) {
         const rid = state.activeRoomId;
         if (!rid) return;
         try {
           const info = await apiRequest("GET", `/rooms/${rid}/files/${fileId}?create_download_url=1`);
           if (!info) return showToast("ファイル情報を取得できませんでした", "error");
-          openModal("ファイル詳細（新規URL発行済）", `
-            <div class="text-sm" style="line-height:1.7;">
+          const url = safeMediaUrl(info.download_url);
+          const image = isImageFile(info);
+          const modal = openModal(image ? "画像プレビュー" : "ファイル詳細", `
+            ${image && url ? `<div class="image-preview-stage"><img src="${escapeHtml(url)}" alt="${escapeHtml(info.filename)}" class="full-preview-image" /></div><button type="button" id="toggle-image-size" class="btn btn-secondary btn-sm">原寸表示に切り替え</button>` : ""}
+            <div class="text-sm" style="line-height:1.7;margin-top:12px;overflow-wrap:anywhere;">
               <div><strong>ファイル名:</strong> ${escapeHtml(info.filename)}</div>
               <div><strong>サイズ:</strong> ${formatBytes(info.filesize)}</div>
               <div><strong>投稿者:</strong> ${escapeHtml(info.account?.name || "")}</div>
               <div><strong>投稿日時:</strong> ${formatDateTime(info.upload_time)}</div>
             </div>
-            ${info.download_url ? `<div style="margin-top:14px;"><a href="${sanitizeUrl(info.download_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary w-full">ダウンロードリンクを開く</a></div>` : ""}
-          `, `<button class="btn btn-secondary" data-close-modal>閉じる</button>`);
-        } catch (err) {
-          showToast(err.message || "ファイル情報取得に失敗しました", "error");
-        }
+            ${url ? `<div style="margin-top:14px;"><button id="download-attachment" class="btn btn-primary w-full" disabled>ダウンロードの準備中…</button><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="text-xs" style="display:block;margin-top:8px;">別のタブで開く ↗</a></div>` : `<p class="text-muted">サンプルはファイル名のみです。添付したファイルは実際にダウンロードできます。</p>`}
+          `, `<button class="btn btn-secondary" data-close-modal>閉じる</button>`, image ? "modal-lg" : "");
+          modal.querySelector("#toggle-image-size")?.addEventListener("click", event => {
+            const stage = modal.querySelector(".image-preview-stage");
+            stage.classList.toggle("original-size");
+            event.currentTarget.textContent = stage.classList.contains("original-size") ? "画面に合わせる" : "原寸表示に切り替え";
+          });
+          modal.querySelector(".full-preview-image")?.addEventListener("error", event => { event.currentTarget.replaceWith(Object.assign(document.createElement("p"), { textContent: "画像を表示できません。別のタブで開いて確認してください。" })); });
+          if (url) {
+            const btn = modal.querySelector("#download-attachment");
+            try {
+              let blob = demoFileBlobs.get(String(fileId));
+              if (!blob) {
+                const response = await fetch(url, { cache: "no-store" });
+                if (!response.ok) throw new Error("ファイル取得失敗");
+                blob = await response.blob();
+              }
+              if (!btn.isConnected) return;
+              btn.disabled = false; btn.textContent = "ダウンロード";
+              btn.addEventListener("click", () => deliverAttachment(blob, info.filename));
+            } catch { if (btn.isConnected) { btn.textContent = "直接取得できません。別のタブで開いてください"; } }
+          }
+        } catch (err) { showToast(err.message || "ファイル情報取得に失敗しました", "error"); }
       }
 
       function insertAtCursor(text) {
@@ -3701,6 +3972,7 @@ export default {
         document.getElementById("timeline").addEventListener("click", async (e) => {
           const jump = e.target.closest("[data-jump-msg]"); if (jump) { jumpToMessage(jump.dataset.jumpMsg); return; }
           const cc = e.target.closest("[data-copy-code]"); if (cc) { copyText(cc.parentElement.querySelector("pre").textContent); showToast("コードをコピーしました", "success"); return; }
+          const preview = e.target.closest("[data-preview-file]"); if (preview) { handleDownloadFile(preview.dataset.previewFile); return; }
           const dl = e.target.closest("[data-download-file]"); if (dl) { handleDownloadFile(dl.dataset.downloadFile); return; }
           const actBtn = e.target.closest("[data-act]"); if (!actBtn) return;
           const msgId = actBtn.closest(".msg-row").dataset.msgId;
@@ -3709,7 +3981,7 @@ export default {
           if (act === "reply") insertAtCursor(`[rp aid=${msg.account.account_id} to=${state.activeRoomId}-${msg.message_id}]${msg.account.name}さん\n`);
           else if (act === "quote") insertAtCursor(`[qt][qtmeta aid=${msg.account.account_id} time=${msg.send_time}]${msg.body}[/qt]\n`);
           else if (act === "copy") { copyText(msg.body); showToast("本文をコピーしました", "success"); }
-          else if (act === "unread") { await apiRequest("PUT", `/rooms/${state.activeRoomId}/messages/unread`, { message_id: msgId }); await refreshRoomsAndStatus(false); renderTimeline(); }
+          else if (act === "unread" && !isOwnMessage(msg, state.me?.account_id)) { await apiRequest("PUT", `/rooms/${state.activeRoomId}/messages/unread`, { message_id: msgId }); await refreshRoomsAndStatus(false); renderTimeline(); }
           else if (act === "edit") { state.editingMessageId = msgId; document.getElementById("composer-textarea").value = msg.body; updateEditBanner(); document.getElementById("composer-textarea").focus(); }
           else if (act === "delete") openConfirmModal("メッセージ削除", "削除しますか？", async () => { await apiRequest("DELETE", `/rooms/${state.activeRoomId}/messages/${msgId}`); await loadRoomMessages(state.activeRoomId, true, false); }, "削除");
           else if (act === "task") { state.activePanelTab = "tasks"; state.layout.panelOpen = true; applyThemeAndAppearance(); renderRightPanel(); openMobilePanel(); const tb = document.getElementById("new-task-body"); if (tb) { tb.value = msg.body; tb.focus(); } }
@@ -3734,7 +4006,7 @@ export default {
         document.getElementById("tool-qt").addEventListener("click", () => insertAtCursor("[qt][/qt]"));
         document.getElementById("tool-file").addEventListener("click", () => document.getElementById("file-upload-input").click());
         document.getElementById("file-upload-input").addEventListener("change", (e) => {
-          if (e.target.files?.[0]) handleUploadFile(e.target.files[0]);
+          if (e.target.files?.length) uploadFiles(Array.from(e.target.files));
           else e.target.value = "";
         });
 
@@ -3751,7 +4023,7 @@ export default {
         const mainPane = document.getElementById("main-pane"), dnd = document.getElementById("dnd-overlay");
         mainPane.addEventListener("dragover", (e) => { e.preventDefault(); dnd.classList.remove("hidden"); });
         mainPane.addEventListener("dragleave", (e) => { if (e.target === mainPane) dnd.classList.add("hidden"); });
-        mainPane.addEventListener("drop", (e) => { e.preventDefault(); dnd.classList.add("hidden"); if (e.dataTransfer?.files?.[0]) handleUploadFile(e.dataTransfer.files[0]); });
+        mainPane.addEventListener("drop", (e) => { e.preventDefault(); dnd.classList.add("hidden"); if (e.dataTransfer?.files?.length) uploadFiles(Array.from(e.dataTransfer.files)); });
 
         // 右パネルタブ（再クリック時にも必ず最新データを再取得！）
         document.querySelectorAll(".panel-tab").forEach(t => t.addEventListener("click", () => {
