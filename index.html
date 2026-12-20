@@ -2018,6 +2018,7 @@ export default {
 
       function resetRuntimeState() {
         clearDemoFiles();
+        disconnectWebhook();
         if (state.autoRefreshTimer) {
           clearInterval(state.autoRefreshTimer);
           state.autoRefreshTimer = null;
@@ -2497,7 +2498,32 @@ export default {
       /* ======================================================================
          5. Chatwork API v2 クライアント (cache: 'no-store' + 204安全処理)
          ====================================================================== */
-      async function apiRequest(method, path, params = null, isFormData = false) {
+      // 完了したデータはキャッシュせず、同時に実行中の同じGETだけを共有する。
+      const pendingApiGets = new Map();
+      const apiCooldowns = new Map();
+      function apiRequest(method, path, params = null, isFormData = false) {
+        if (state.mode === "demo") return demoRequest(method, path, params || {});
+        const token = state.auth.token;
+        const until = apiCooldowns.get(token) || 0;
+        if (until > Date.now()) return Promise.reject({
+          status: 429,
+          message: `API利用回数の上限に達しています。あと${Math.ceil((until - Date.now()) / 1000)}秒後に再試行してください。`
+        });
+        apiCooldowns.delete(token);
+        const key = JSON.stringify([token, state.auth.baseUrl, state.auth.proxyUrl, path]);
+        if (method === "GET" && pendingApiGets.has(key)) return pendingApiGets.get(key);
+        // 更新前に開始した取得を、更新後の再読み込みでは共有しない。
+        if (method !== "GET") pendingApiGets.clear();
+        const request = performApiRequest(method, path, params, isFormData);
+        if (method !== "GET") return request;
+        const shared = request.finally(() => {
+          if (pendingApiGets.get(key) === shared) pendingApiGets.delete(key);
+        });
+        pendingApiGets.set(key, shared);
+        return shared;
+      }
+
+      async function performApiRequest(method, path, params = null, isFormData = false) {
         if (state.mode === "demo") return demoRequest(method, path, params || {});
 
         const base = (state.auth.baseUrl || "https://api.chatwork.com/v2").replace(/\/+$/, "");
@@ -2510,7 +2536,8 @@ export default {
         }
 
         const url = buildRequestUrl(targetUrl, state.auth.proxyUrl);
-        const headers = { "x-chatworktoken": state.auth.token };
+        const requestToken = state.auth.token;
+        const headers = { "x-chatworktoken": requestToken };
         let body;
         if (params && (method === "POST" || method === "PUT")) {
           if (isFormData) {
@@ -2545,14 +2572,23 @@ export default {
         if (rLimit) state.rateLimit.limit = Number(rLimit);
         if (rRem) state.rateLimit.remaining = Number(rRem);
         if (rReset) state.rateLimit.reset = Number(rReset);
+        if (res.status === 429 || (rRem !== null && Number(rRem) === 0)) {
+          const resetMs = Number(rReset) * 1000;
+          const retryHeader = res.headers.get("retry-after");
+          const retryMs = /^\d+$/.test(retryHeader || "")
+            ? Date.now() + Number(retryHeader) * 1000 : Date.parse(retryHeader || "");
+          const until = resetMs > Date.now() ? resetMs
+            : retryMs > Date.now() ? retryMs : Date.now() + 60000;
+          apiCooldowns.set(requestToken, Math.max(apiCooldowns.get(requestToken) || 0, until));
+        }
 
         // 204 No Content や空レスポンスを安全に処理（既存データを消去しないよう null を返す）
         if (res.status === 204) return null;
         const text = await res.text();
-        if (!text || !text.trim()) return null;
-
         let data = null;
-        try { data = JSON.parse(text); } catch { data = { raw: text }; }
+        if (text && text.trim()) {
+          try { data = JSON.parse(text); } catch { data = { raw: text }; }
+        }
 
         if (!res.ok) {
           let msg = `APIエラー (HTTP ${res.status})`;
@@ -2681,11 +2717,73 @@ export default {
       function startAutoRefreshTimer() {
         if (state.autoRefreshTimer) { clearInterval(state.autoRefreshTimer); state.autoRefreshTimer = null; }
         const sec = Number(state.settings.autoRefreshSec) || 0;
-        if (sec > 0 && state.mode) {
+        if (sec > 0 && state.mode && !webhookConnected) {
           state.autoRefreshTimer = setInterval(() => {
             if (state.activeRoomId) loadRoomMessages(state.activeRoomId, false, true);
           }, sec * 1000);
         }
+      }
+
+      let webhookSocket = null;
+      let webhookConnected = false;
+      let webhookBatchTimer = null;
+      const webhookChangedRooms = new Set();
+      function disconnectWebhook() {
+        const previous = webhookSocket;
+        webhookSocket = null;
+        webhookConnected = false;
+        previous?.close();
+        clearTimeout(webhookBatchTimer);
+        webhookBatchTimer = null;
+        webhookChangedRooms.clear();
+      }
+      function connectWebhook(endpoint, relayToken) {
+        if (state.mode !== "api") throw new Error("webhookは実API接続時に使用できます。");
+        const url = new URL(endpoint);
+        if (url.protocol !== "https:" || url.username || url.password || url.search || url.hash) {
+          throw new Error("受信先のHTTPS URLを入力してください（秘密情報をURLに含めないでください）。");
+        }
+        if (!relayToken) throw new Error("受信先で設定したRELAY_TOKENを入力してください。");
+        url.protocol = "wss:";
+        url.pathname = "/events";
+        disconnectWebhook();
+        const socket = new WebSocket(url.href);
+        webhookSocket = socket;
+        startAutoRefreshTimer();
+        socket.onopen = () => {
+          if (socket === webhookSocket) socket.send(JSON.stringify({ type: "auth", token: relayToken }));
+          relayToken = "";
+        };
+        socket.onmessage = event => {
+          if (socket !== webhookSocket) return;
+          let data;
+          try { data = JSON.parse(event.data); } catch { return; }
+          if (data.type === "ready") {
+            webhookConnected = true;
+            startAutoRefreshTimer();
+            // 接続前に届いたイベントは受信できないため、一度最新情報を取得。
+            refreshRoomsAndStatus(false);
+            if (state.activeRoomId) loadRoomMessages(state.activeRoomId, true, false);
+            showToast("webhookに接続しました。接続中は定期取得を停止します。", "success");
+          } else if (webhookConnected && data.type === "changed" && /^\d+$/.test(String(data.roomId))) {
+            webhookChangedRooms.add(String(data.roomId));
+            if (webhookBatchTimer) return;
+            webhookBatchTimer = setTimeout(() => {
+              webhookBatchTimer = null;
+              const refreshActive = webhookChangedRooms.has(String(state.activeRoomId));
+              webhookChangedRooms.clear();
+              refreshRoomsAndStatus(false);
+              if (refreshActive) loadRoomMessages(state.activeRoomId, true, false);
+            }, 500);
+          }
+        };
+        socket.onclose = () => {
+          if (socket !== webhookSocket) return;
+          disconnectWebhook();
+          startAutoRefreshTimer();
+          showToast("webhookが切断されました。設定済みの自動更新間隔に戻りました。接続設定から再接続してください。", "info");
+        };
+        socket.onerror = () => { if (socket === webhookSocket) socket.close(); };
       }
 
       async function refreshRoomsAndStatus(showToastMsg = false) {
@@ -3673,12 +3771,29 @@ export default {
                 <div class="progress-bar"><div class="progress-bar-fill" style="width:${pct}%;"></div></div>
                 <div class="text-xs text-muted" style="margin-top:4px;">リセット: ${state.rateLimit.reset ? formatDateTime(state.rateLimit.reset) : "-"}</div>
               </div>
+              <div class="panel-card">
+                <strong>Chatwork webhook</strong>
+                <p class="text-xs text-muted">接続中は定期取得を止め、新着・編集の通知時に更新します。受信先の公開・Chatworkへの登録が必要です。トークンは保存しません。</p>
+                <div class="form-group"><label class="form-label" for="s-webhook-url">受信先URL（HTTPS）</label><input type="url" id="s-webhook-url" class="w-full" /></div>
+                <div class="form-group"><label class="form-label" for="s-webhook-token">受信先のRELAY_TOKEN</label><input type="password" id="s-webhook-token" class="w-full" autocomplete="off" /></div>
+                <div class="flex gap-2"><button class="btn btn-primary btn-sm" id="s-webhook-connect">接続</button><button class="btn btn-secondary btn-sm" id="s-webhook-disconnect">切断</button></div>
+                <p class="text-xs text-muted">状態: ${webhookConnected ? "接続中" : "未接続"}。設定手順は配布ファイルの chatwork-webhook-setup.md を参照してください。</p>
+              </div>
               <div class="form-group"><label class="form-label">CORSプロキシURL</label><input type="url" id="s-proxy-url" class="w-full" value="${escapeHtml(state.auth.proxyUrl)}" placeholder="https://friendly-fetch-bridge.lovable.app/?url=" /></div>
               <div class="setting-row"><div><div class="font-medium">自動更新間隔</div></div><select id="s-refresh"><option value="0">オフ</option><option value="30">30秒</option><option value="60">60秒</option><option value="120">120秒</option><option value="300">300秒</option></select></div>
               <div class="setting-row"><div><div class="font-medium">プロキシGETキャッシュバスター</div><div class="text-xs text-muted">プロキシ経由時にタイムスタンプを付与して古いキャッシュを回避</div></div><input type="checkbox" id="s-cb" /></div>
               <div class="flex justify-between items-center" style="margin-top:10px;"><span class="font-medium text-sm">Cloudflare Workers プロキシコード</span><button class="btn btn-secondary btn-sm" id="s-copy-worker">コピー</button></div>
               <div class="code-snippet">${escapeHtml(WORKER_CODE)}</div>
             `;
+            c.querySelector("#s-webhook-connect").addEventListener("click", () => {
+              try {
+                connectWebhook(c.querySelector("#s-webhook-url").value.trim(), c.querySelector("#s-webhook-token").value);
+                c.querySelector("#s-webhook-token").value = "";
+              } catch (err) { showToast(err.message, "error"); }
+            });
+            c.querySelector("#s-webhook-disconnect").addEventListener("click", () => {
+              disconnectWebhook(); startAutoRefreshTimer(); renderTab("api");
+            });
             c.querySelector("#s-refresh").value = String(state.settings.autoRefreshSec);
             c.querySelector("#s-cb").checked = state.settings.cacheBuster;
             c.querySelector("#s-proxy-url").addEventListener("change", e => { state.auth.proxyUrl = e.target.value.trim(); persistAuth(); });
